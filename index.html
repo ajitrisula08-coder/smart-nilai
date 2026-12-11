@@ -44,8 +44,10 @@ textarea{width:100%;border:1px solid #c8d6e5;border-radius:10px;padding:8px 10px
 .tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}
 .card{border-bottom:1px solid var(--line);padding:10px 0}.card h3{font-size:15px;margin:0}.card p{margin:4px 0}
 .printOnly{display:none}#printAll{display:none}
+.low{color:#ff8b95;font-weight:700}#classGrades td i{opacity:.8}#classGrades th{white-space:normal;min-width:74px}#classGrades th:first-child{min-width:150px}
 @media print{header,#syncBar,.noprint,#toast{display:none!important}body{background:#fff}main{max-width:none;padding:0}.panel{border:0;padding:0}.wrap{overflow:visible;border:0}th,td{white-space:normal;padding:4px}
  th:first-child,td:first-child{position:static}.card{break-inside:avoid;padding:5px 0;font-size:12px}.printOnly{display:block}
+ .low{color:#000;text-decoration:underline}body.printClass .detail{display:none!important}
  body.printAll main>*{display:none!important}body.printAll #printAll{display:block!important}#printAll section{break-after:page}#printAll section:last-child{break-after:auto}}
 </style>
 <style>
@@ -91,7 +93,7 @@ textarea{width:100%;border:1px solid #c8d6e5;border-radius:10px;padding:8px 10px
 </style>
 </head>
 <body>
-<header><svg class="robot" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#7fd89a" stroke-width="3" stroke-linecap="round"><path d="M32 6v10"/><circle cx="32" cy="6" r="3" fill="#7fd89a"/><rect x="11" y="16" width="42" height="36" rx="10"/><circle class="eye" cx="23" cy="31" r="5" fill="#7fd89a" stroke="none"/><circle class="eye" cx="41" cy="31" r="5" fill="#7fd89a" stroke="none"/><path d="M23 43h18M5 28v12M59 28v12M22 58h20"/></svg><div><h1>SMART NILAI Kelas 4</h1><p>SD Negeri 033 Muara Kaman · Pengelola: AJI PRASETIA TRISULA · Versi Tahap 2 · Tema Robot · Terhubung SAPA · Riwayat otomatis</p></div></header>
+<header><svg class="robot" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#7fd89a" stroke-width="3" stroke-linecap="round"><path d="M32 6v10"/><circle cx="32" cy="6" r="3" fill="#7fd89a"/><rect x="11" y="16" width="42" height="36" rx="10"/><circle class="eye" cx="23" cy="31" r="5" fill="#7fd89a" stroke="none"/><circle class="eye" cx="41" cy="31" r="5" fill="#7fd89a" stroke="none"/><path d="M23 43h18M5 28v12M59 28v12M22 58h20"/></svg><div><h1>SMART NILAI Kelas 4</h1><p>SD Negeri 033 Muara Kaman · Pengelola: AJI PRASETIA TRISULA · Versi Tahap 2 · Tema Robot · Terhubung SAPA · Riwayat otomatis · Nilai rapor</p></div></header>
 <noscript><p>Aplikasi ini memerlukan JavaScript.</p></noscript>
 <main>
 <div class="parade" aria-hidden="true"><svg viewBox="0 0 64 80" fill="none" stroke="#7fd89a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 4v9"/><circle cx="32" cy="4" r="3"/><rect x="15" y="14" width="34" height="27" rx="7"/><circle class="eye" cx="25" cy="26" r="4" fill="#7fd89a" stroke="none"/><circle class="eye" cx="39" cy="26" r="4" fill="#7fd89a" stroke="none"/><path d="M26 33q6 5 12 0"/><rect x="18" y="44" width="28" height="22" rx="6"/><circle cx="32" cy="55" r="4" fill="#7fd89a" stroke="none"/><path d="M16 48l-9 11M25 66v10M39 66v10M20 77h8M36 77h8"/><path class="arm" d="M48 48l11-13"/></svg><svg viewBox="0 0 64 80" fill="none" stroke="#6cc7d9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M23 14l-5-9M41 14l5-9"/><circle cx="18" cy="5" r="2.5"/><circle cx="46" cy="5" r="2.5"/><circle cx="32" cy="27" r="16"/><circle class="eye" cx="25" cy="26" r="4" fill="#6cc7d9" stroke="none"/><circle class="eye" cx="39" cy="26" r="4" fill="#6cc7d9" stroke="none"/><path d="M26 33q6 5 12 0"/><rect x="18" y="44" width="28" height="22" rx="6"/><circle cx="32" cy="55" r="4" fill="#6cc7d9" stroke="none"/><path d="M16 48l-9 11M25 66v10M39 66v10M20 77h8M36 77h8"/><path d="M48 48l9 11"/></svg><svg viewBox="0 0 64 80" fill="none" stroke="#e6cf72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 12V2h11l-3 4 3 4H32"/><path d="M14 40V30a18 18 0 0 1 36 0v10z"/><circle class="eye" cx="25" cy="26" r="4" fill="#e6cf72" stroke="none"/><circle class="eye" cx="39" cy="26" r="4" fill="#e6cf72" stroke="none"/><path d="M26 33q6 5 12 0"/><rect x="18" y="44" width="28" height="22" rx="6"/><circle cx="32" cy="55" r="4" fill="#e6cf72" stroke="none"/><path d="M16 48l-9 11M25 66v10M39 66v10M20 77h8M36 77h8"/><path class="arm" d="M48 48l11-13"/></svg><svg viewBox="0 0 64 80" fill="none" stroke="#e59ab5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M23 14l-5-9M41 14l5-9"/><circle cx="18" cy="5" r="2.5"/><circle cx="46" cy="5" r="2.5"/><rect x="15" y="14" width="34" height="27" rx="7"/><circle class="eye" cx="25" cy="26" r="4" fill="#e59ab5" stroke="none"/><circle class="eye" cx="39" cy="26" r="4" fill="#e59ab5" stroke="none"/><path d="M26 33q6 5 12 0"/><rect x="18" y="44" width="28" height="22" rx="6"/><circle cx="32" cy="55" r="4" fill="#e59ab5" stroke="none"/><path d="M16 48l-9 11M25 66v10M39 66v10M20 77h8M36 77h8"/><path d="M48 48l9 11"/></svg><svg viewBox="0 0 64 80" fill="none" stroke="#b3a3e6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 4v9"/><circle cx="32" cy="4" r="3"/><circle cx="32" cy="27" r="16"/><circle class="eye" cx="25" cy="26" r="4" fill="#b3a3e6" stroke="none"/><circle class="eye" cx="39" cy="26" r="4" fill="#b3a3e6" stroke="none"/><path d="M26 33q6 5 12 0"/><rect x="18" y="44" width="28" height="22" rx="6"/><circle cx="32" cy="55" r="4" fill="#b3a3e6" stroke="none"/><path d="M16 48l-9 11M25 66v10M39 66v10M20 77h8M36 77h8"/><path class="arm" d="M48 48l11-13"/></svg><svg viewBox="0 0 64 80" fill="none" stroke="#e8a96f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 4v9"/><circle cx="32" cy="4" r="3"/><path d="M14 40V30a18 18 0 0 1 36 0v10z"/><circle class="eye" cx="25" cy="26" r="4" fill="#e8a96f" stroke="none"/><circle class="eye" cx="39" cy="26" r="4" fill="#e8a96f" stroke="none"/><path d="M26 33q6 5 12 0"/><rect x="18" y="44" width="28" height="22" rx="6"/><circle cx="32" cy="55" r="4" fill="#e8a96f" stroke="none"/><path d="M16 48l-9 11M25 66v10M39 66v10M20 77h8M36 77h8"/><path d="M48 48l9 11"/></svg></div>
@@ -124,7 +126,7 @@ textarea{width:100%;border:1px solid #c8d6e5;border-radius:10px;padding:8px 10px
     <div class="buttons"><button class="primary" id="oldBtn">Ambil nilai lama</button></div>
   </section>
 
-  <div class="tabs noprint"><button id="tabEntryBtn">Isi nilai</button><button id="tabReportBtn">Rapor siswa</button><button id="tabRemedialBtn">Remedial</button></div>
+  <div class="tabs noprint"><button id="tabEntryBtn">Isi nilai</button><button id="tabReportBtn">Nilai rapor</button><button id="tabRemedialBtn">Remedial</button></div>
 
   <section class="panel noprint">
     <div class="grid">
@@ -163,13 +165,20 @@ textarea{width:100%;border:1px solid #c8d6e5;border-radius:10px;padding:8px 10px
   </div>
 
   <div id="tabReport" hidden>
+    <section class="panel" id="classGradesPanel">
+      <h2 id="classGradesTitle">Nilai rapor</h2>
+      <label class="noprint" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="provisional" checked style="width:auto;min-height:0"> Tampilkan nilai sementara (ditandai *)</label>
+      <div class="wrap"><table id="classGrades"></table></div>
+      <p class="hint" id="classGradesNote"></p>
+      <div class="buttons noprint"><button class="primary" id="printClassBtn">🖨 Cetak tabel nilai</button><button id="classCsvBtn">⬇ Unduh CSV</button></div>
+    </section>
     <section class="panel noprint">
-      <label for="reportStudent">Siswa</label><select id="reportStudent"></select>
+      <label for="reportStudent">Rincian per siswa (deskripsi dan kehadiran)</label><select id="reportStudent"></select>
       <div class="buttons"><button class="primary" id="printOneBtn">🖨 Cetak siswa ini</button><button id="printAllBtn">🖨 Cetak semua siswa</button><button id="attendanceBtn">↻ Muat ulang kehadiran</button></div>
       <p class="hint">Kehadiran dibaca dari SAPA. Hari tanpa catatan absensi tidak dihitung.</p>
       <p class="hint">Deskripsi dibuat otomatis dari nilai bab tertinggi dan terendah. Periksa dan sunting sebelum dipakai. Kosongkan untuk kembali ke teks otomatis.</p>
     </section>
-    <section class="panel" id="report"></section>
+    <section class="panel detail" id="report"></section>
   </div>
 
   <div id="tabRemedial" hidden>
@@ -554,10 +563,39 @@ function renderRemedial(){
  $('remedial').innerHTML=`<h2>Tindak lanjut ${esc(view.subject)} · Semester ${view.semester} · ${view.year}</h2><p>KKTP ${fmt(limit)}</p>`
   +Object.entries(groups).map(([title,rows])=>`<div class="card"><h3>${title} (${rows.length})</h3>${rows.map(([name,info])=>`<p><b>${esc(name)}</b>: ${esc(info)}</p>`).join('')||'<p>—</p>'}</div>`).join('');
 }
+const roundGrade=v=>Math.floor(v+0.5);
+function classGradeRows(){
+ const subjects=Object.keys(TITLES),provisional=$('provisional').checked;
+ return data.students.map(s=>{
+  const cells=subjects.map(subject=>{
+   const r=result(s,subject);
+   if(r.final!==null)return {value:roundGrade(r.final),temp:false,subject};
+   if(provisional&&r.average!==null)return {value:roundGrade(r.average),temp:true,subject};
+   return null;
+  });
+  const done=cells.filter(c=>c&&!c.temp).map(c=>c.value);
+  return {student:s,cells,done:done.length,average:done.length?done.reduce((a,b)=>a+b,0)/done.length:null};
+ });
+}
+function renderClassGrades(){
+ const subjects=Object.keys(TITLES),rows=classGradeRows();
+ $('classGradesTitle').textContent=`Nilai rapor Kelas 4 · Semester ${view.semester} · ${view.year}`;
+ $('classGrades').innerHTML='<tr><th>Nama</th>'+subjects.map(x=>`<th>${esc(x)}</th>`).join('')+`<th>Rata-rata</th><th>Mapel lengkap</th></tr>`
+  +rows.map((r,i)=>`<tr><td>${i+1}. ${esc(r.student.name)}</td>${r.cells.map((c,j)=>c?`<td class="${c.value<kktpOf(subjects[j])?'low':''}">${c.temp?`<i>${c.value}*</i>`:`<b>${c.value}</b>`}</td>`:'<td>—</td>').join('')}<td><b>${fmt(r.average)}</b></td><td>${r.done}/${subjects.length}</td></tr>`).join('');
+ $('classGradesNote').textContent='Nilai rapor = nilai akhir (70% rata-rata bab + 30% SAS) dibulatkan, dan baru jadi setelah semua bab dan SAS terisi. Tanda * = nilai sementara dari bab yang sudah terisi, jangan dipakai di rapor. Merah atau bergaris bawah = di bawah KKTP. Rata-rata hanya dari mata pelajaran yang sudah jadi.';
+}
+$('provisional').onchange=renderClassGrades;
+$('printClassBtn').onclick=()=>{document.body.classList.add('printClass');window.print()};
+window.addEventListener('afterprint',()=>document.body.classList.remove('printClass'));
+$('classCsvBtn').onclick=()=>{
+ const subjects=Object.keys(TITLES),cell=v=>{let t=String(v??'');if(/^[=+\-@]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+ const lines=[['No','Nama','NISN',...subjects,'Rata-rata','Mapel lengkap'],...classGradeRows().map((r,i)=>[i+1,r.student.name,r.student.nisn,...r.cells.map(c=>c&&!c.temp?c.value:''),r.average===null?'':fmt(r.average),r.done+'/'+subjects.length])];
+ download('\uFEFF'+lines.map(l=>l.map(cell).join(';')).join('\r\n'),'text/csv;charset=utf-8',`NILAI_RAPOR_${view.semester}_${view.year.replace('/','-')}.csv`);
+};
 function renderTab(){
  for(const [id,name] of [['tabEntry','entry'],['tabReport','report'],['tabRemedial','remedial']]){$(id).hidden=view.tab!==name;$(id+'Btn').classList.toggle('on',view.tab===name)}
  $('subjectField').hidden=view.tab==='report';
- if(view.tab==='report')renderReport();else if(view.tab==='remedial')renderRemedial();
+ if(view.tab==='report'){renderClassGrades();renderReport()}else if(view.tab==='remedial')renderRemedial();
 }
 $('tabEntryBtn').onclick=()=>{view.tab='entry';render()};
 $('tabReportBtn').onclick=()=>{attendance=null;view.tab='report';render()};
@@ -704,7 +742,7 @@ $('historyList').onclick=e=>{
 /* ---------- Masuk dan keluar ---------- */
 function showLogin(message){
  clearTimeout(syncTimer);session=null;data=emptyData();base=null;setConflict(false);
- localStorage.removeItem(SESSION_KEY);view.tab='entry';attendance=null;$('sapaMessage').textContent='';['printAll','report','remedial','reportStudent','historyList'].forEach(id=>$(id).innerHTML='');render();
+ localStorage.removeItem(SESSION_KEY);view.tab='entry';attendance=null;$('sapaMessage').textContent='';['printAll','report','remedial','reportStudent','historyList','classGrades'].forEach(id=>$(id).innerHTML='');render();
  $('appView').hidden=true;$('loginView').hidden=false;
  $('loginMessage').textContent=message||'Data siswa dan nilai baru tampil setelah masuk.';
 }
