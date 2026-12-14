@@ -102,7 +102,7 @@ textarea{width:100%;border:1px solid #c8d6e5;border-radius:10px;padding:8px 10px
   <h2>Masuk</h2>
   <form id="loginForm">
     <div class="grid">
-      <div><label for="email">Email admin SAPA</label><input id="email" type="email" autocomplete="username" required></div>
+      <div><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
       <div><label for="password">Kata sandi</label><input id="password" type="password" autocomplete="current-password" required></div>
     </div>
     <div class="buttons"><button class="primary" id="loginBtn">Masuk</button></div>
@@ -244,6 +244,18 @@ const TITLES={
 };
 
 const $=id=>document.getElementById(id);
+// Kelas mengikuti akun yang masuk: 4 (admin SAPA) atau 5 (wali kelas 5).
+const BOOK_TITLES=JSON.parse(JSON.stringify(TITLES));
+let KELAS=4;
+function applyClass(kelas){
+ KELAS=kelas===5?5:4;
+ for(const k in TITLES)TITLES[k]=KELAS===4?[...BOOK_TITLES[k]]:BOOK_TITLES[k].map(()=>'Judul belum diisi');
+ document.title='SMART NILAI Kelas '+KELAS;
+ document.querySelector('header h1').textContent='SMART NILAI Kelas '+KELAS;
+ document.querySelector('header p').textContent='SD Negeri 033 Muara Kaman · '+(KELAS===4?'Pengelola: AJI PRASETIA TRISULA':'Wali kelas 5')+' · Versi kelas 4 & 5';
+ // Data SAPA hanya untuk admin, jadi disembunyikan bagi kelas 5.
+ for(const id of ['sapaStudentsBtn','sapaMessage','attendanceBtn'])$(id).hidden=KELAS!==4;
+}
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clone=v=>JSON.parse(JSON.stringify(v));
 const isObject=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
@@ -256,7 +268,7 @@ function score(v){if(v===null||v===undefined||String(v).trim()==='')return null;
 // Menyeragamkan data dari mana pun (cloud, backup, aplikasi lama).
 function normalize(d){
  if(!isObject(d)||!Array.isArray(d.students)||!isObject(d.grades))throw Error('Isi data tidak dikenali');
- const students=d.students.filter(s=>s&&typeof s.name==='string'&&s.name.trim()).map(s=>({name:s.name.trim(),nipd:String(s.nipd||''),nisn:String(s.nisn||''),gender:String(s.gender||''),grade:'4'}));
+ const students=d.students.filter(s=>s&&typeof s.name==='string'&&s.name.trim()).map(s=>({name:s.name.trim(),nipd:String(s.nipd||''),nisn:String(s.nisn||''),gender:String(s.gender||''),grade:String(KELAS)}));
  const titles={};
  for(const k in TITLES){const t=d.titles&&d.titles[k];titles[k]=Array.isArray(t)&&t.length===TITLES[k].length?t.map(String):[...TITLES[k]]}
  const grades={};
@@ -306,7 +318,7 @@ async function call(path,options={},token){
  return body;
 }
 function saveSession(s){
- session={access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600),user:{id:s.user.id,email:s.user.email}};
+ session={access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600),user:{id:s.user.id,email:s.user.email},kelas:s.kelas||(session&&session.user.id===s.user.id&&session.kelas)||4};
  localStorage.setItem(SESSION_KEY,JSON.stringify(session));
 }
 class SessionEnded extends Error{}
@@ -472,6 +484,7 @@ async function fetchAttendance(target){
  Object.assign(target,{state:'ok',byName,from:dates[0],to:dates[dates.length-1]});
 }
 function attendanceText(s){
+ if(KELAS!==4)return '';
  const a=attendance,label='Kehadiran (SAPA): ';
  if(!a||a.key!==semesterKey())return label+'belum dimuat.';
  if(a.state==='loading')return label+'memuat...';
@@ -486,7 +499,7 @@ function attendanceText(s){
 // Hanya baris kehadiran yang diperbarui agar deskripsi yang sedang diketik tidak terganggu.
 function showAttendance(){const line=document.querySelector('#report [data-attendance]'),s=data.students[view.student];if(line&&s)line.textContent=attendanceText(s)}
 function loadAttendance(force){
- if(!session)return Promise.resolve();
+ if(!session||KELAS!==4)return Promise.resolve();
  if(!force&&attendance&&attendance.key===semesterKey()&&attendance.state!=='error')return attendance.promise;
  const target=attendance={key:semesterKey(),state:'loading'};
  showAttendance();
@@ -535,7 +548,7 @@ function autoDescription(s,subject){
 }
 const noteOf=(s,subject)=>data.notes&&data.notes[gradeKey(s,subject)];
 function reportHtml(s,editable){
- return `<h2>Rekap Nilai ${esc(s.name)}</h2><p>SD Negeri 033 Muara Kaman · Kelas 4 · Semester ${view.semester} · ${view.year}${s.nisn?' · NISN '+esc(s.nisn):''}</p><p data-attendance>${esc(attendanceText(s))}</p>`
+ return `<h2>Rekap Nilai ${esc(s.name)}</h2><p>SD Negeri 033 Muara Kaman · Kelas ${KELAS} · Semester ${view.semester} · ${view.year}${s.nisn?' · NISN '+esc(s.nisn):''}</p><p data-attendance>${esc(attendanceText(s))}</p>`
   +Object.keys(TITLES).map(subject=>{
    const r=result(s,subject),limit=kktpOf(subject),auto=autoDescription(s,subject),note=noteOf(s,subject),text=note||auto;
    const state=r.final===null?r.status:r.final>=limit?'Tuntas':'Belum tuntas';
@@ -579,7 +592,7 @@ function classGradeRows(){
 }
 function renderClassGrades(){
  const subjects=Object.keys(TITLES),rows=classGradeRows();
- $('classGradesTitle').textContent=`Nilai rapor Kelas 4 · Semester ${view.semester} · ${view.year}`;
+ $('classGradesTitle').textContent=`Nilai rapor Kelas ${KELAS} · Semester ${view.semester} · ${view.year}`;
  $('classGrades').innerHTML='<tr><th>Nama</th>'+subjects.map(x=>`<th>${esc(x)}</th>`).join('')+`<th>Rata-rata</th><th>Mapel lengkap</th></tr>`
   +rows.map((r,i)=>`<tr><td>${i+1}. ${esc(r.student.name)}</td>${r.cells.map((c,j)=>c?`<td class="${c.value<kktpOf(subjects[j])?'low':''}">${c.temp?`<i>${c.value}*</i>`:`<b>${c.value}</b>`}</td>`:'<td>—</td>').join('')}<td><b>${fmt(r.average)}</b></td><td>${r.done}/${subjects.length}</td></tr>`).join('');
  $('classGradesNote').textContent='Nilai rapor = nilai akhir (70% rata-rata bab + 30% SAS) dibulatkan, dan baru jadi setelah semua bab dan SAS terisi. Tanda * = nilai sementara dari bab yang sudah terisi, jangan dipakai di rapor. Merah atau bergaris bawah = di bawah KKTP. Rata-rata hanya dari mata pelajaran yang sudah jadi.';
@@ -660,7 +673,7 @@ $('byStudentBtn').onclick=()=>{view.mode='student';render()};
 $('saveTitlesBtn').onclick=()=>{document.querySelectorAll('[data-title]').forEach(el=>{const v=el.value.trim();if(v)data.titles[view.subject][+el.dataset.title]=v});changed();render();toast('Judul bab disimpan.')};
 $('addForm').onsubmit=e=>{
  e.preventDefault();
- const student={name:$('newName').value.trim(),nisn:$('newNisn').value.trim(),nipd:'',gender:$('newGender').value,grade:'4'};
+ const student={name:$('newName').value.trim(),nisn:$('newNisn').value.trim(),nipd:'',gender:$('newGender').value,grade:String(KELAS)};
  if(!student.name)return;
  if(data.students.some(s=>studentId(s)===studentId(student))){toast('Siswa dengan NISN atau nama itu sudah ada.');return}
  data.students.push(student);changed();$('newName').value='';$('newNisn').value='';render();
@@ -697,7 +710,7 @@ $('restoreFile').onchange=async e=>{
   if(replaceData(backup.data,'Pulihkan backup ini?'))toast('Backup dipulihkan.');
  }catch(err){alert('Backup tidak dapat dibaca: '+err.message)}
 };
-function oldData(){try{const old=normalize(readJson(OLD_KEY));return gradeCount(old)?old:null}catch(e){return null}}
+function oldData(){if(KELAS!==4)return null;try{const old=normalize(readJson(OLD_KEY));return gradeCount(old)?old:null}catch(e){return null}}
 function showOld(){
  const old=oldData(),show=!!old&&gradeCount(data)===0;
  $('oldPanel').hidden=!show;
@@ -747,6 +760,7 @@ function showLogin(message){
  $('loginMessage').textContent=message||'Data siswa dan nilai baru tampil setelah masuk.';
 }
 async function openApp(){
+ applyClass(session.kelas||4);
  loadLocal();setConflict(false);
  $('loginView').hidden=true;$('appView').hidden=false;
  render();
@@ -757,8 +771,9 @@ $('loginForm').onsubmit=async e=>{
  e.preventDefault();$('loginBtn').disabled=true;$('loginMessage').textContent='Memeriksa akun...';
  try{
   const result=await call('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})});
-  if(await call('/rest/v1/rpc/is_sapa_admin',{method:'POST',body:'{}'},result.access_token)!==true)throw Object.assign(Error('Akun ini bukan admin SAPA'),{status:403});
-  saveSession(result);$('password').value='';
+  const kelas=await call('/rest/v1/rpc/smart_nilai_kelas',{method:'POST',body:'{}'},result.access_token);
+  if(kelas!==4&&kelas!==5)throw Object.assign(Error('Akun ini belum diberi akses SMART NILAI'),{status:403});
+  saveSession({...result,kelas});$('password').value='';
   await openApp();
  }catch(err){$('loginMessage').textContent='Gagal masuk: '+(err.status?err.message:'periksa koneksi internet')}
  finally{$('loginBtn').disabled=false}
